@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Lucky Yay! — Official Store &amp; EP | luckyyayworld.com</title>
+  <meta name="description" content="Official website and streetwear store for Lucky Yay! — Music. Style. Good Energy. Stream the EP and shop limited pieces." />
+  <link rel="canonical" href="https://luckyyayworld.com/" />
+  <meta property="og:title" content="Lucky Yay! — Official Store & EP" />
+  <meta property="og:description" content="I'm Lucky Yay! My heart is green. Music. Style. Good Energy." />
+  <meta property="og:url" content="https://luckyyayworld.com/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Syne, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080B08',
+            offwhite: '#F4F6F0',
+            charcoal: '#121712',
+            emerald: '#00C853',
+            limepulse: '#AEEA00',
+            citrus: '#FFAB00',
+            deepforest: '#0D2614',
+            crimson: '#FF3D00',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #080B08;
+      --offwhite: #F4F6F0;
+      --charcoal: #121712;
+      --emerald: #00C853;
+      --limepulse: #AEEA00;
+      --citrus: #FFAB00;
+      --deepforest: #0D2614;
+      --crimson: #FF3D00;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--offwhite);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.cms-active { overflow: hidden; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.07) translate3d(-1%, -1%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .animate-kenburns {
+      animation: kenBurnsSlow 8s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .track-carousel {
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+    }
+    .track-slide {
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      background: #101610;
+    }
+    .photo-card img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .photo-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .garment-tint-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: color;
+      opacity: 0;
+      transition: background-color 0.3s ease, opacity 0.3s ease;
+    }
+    .garment-shade-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transition: background-color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(20px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0);
+    }
+
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-offwhite antialiased selection:bg-limepulse selection:text-obsidian">
+  <div class="grain-overlay"></div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-30 transition-all duration-300 bg-obsidian/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#intro-canvas-screen" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-3 h-3 rounded-full bg-emerald shadow-[0_0_12px_#00C853] group-hover:scale-110 transition-transform"></span>
+        <span class="font-display font-extrabold tracking-tight text-lg sm:text-xl text-offwhite">LUCKY YAY!</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-mono uppercase tracking-[0.16em] text-offwhite/75">
+        <a href="#ep-section" class="hover:text-limepulse transition-colors">The EP</a>
+        <a href="#tracklist-section" class="hover:text-limepulse transition-colors">Tracklist</a>
+        <a href="#about-section" class="hover:text-limepulse transition-colors">About</a>
+        <a href="#gallery-section" class="hover:text-limepulse transition-colors">Gallery</a>
+        <a href="#merch-section" class="hover:text-limepulse transition-colors">Shop</a>
+        <a href="#social-section" class="hover:text-limepulse transition-colors">Socials</a>
+        <a href="#newsletter-section" class="hover:text-limepulse transition-colors">Newsletter</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminPortal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-offwhite/85 transition-all" title="Administrator CMS">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>
+          <span>Admin</span>
+        </button>
+
+        <button onclick="openCartDrawer()" class="relative flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald hover:bg-limepulse text-obsidian font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(0,200,83,0.3)]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Bag</span>
+          <span id="nav-cart-count" class="px-1.5 py-0.2 bg-obsidian text-limepulse rounded-full text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECTION 0: 8-SECOND LOOPING VIDEO CANVAS INTRO
+       ========================================================= -->
+  <section id="intro-canvas-screen" class="relative w-full min-h-[100svh] pt-16 bg-obsidian flex flex-col justify-between overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0 z-0 overflow-hidden bg-obsidian">
+      <video id="intro-canvas-video" class="hidden w-full h-full object-cover" autoplay muted loop playsinline preload="metadata"></video>
+      <img id="intro-fallback-photo"
+           src="Yay pin_2.jpeg"
+           data-candidates="Yay pin_2.jpeg|Yay pin_3.jpeg|Yay pin_4.jpeg|WhatsApp Image 2026-11-26 at 13.57.18.jpeg"
+           alt="Lucky Yay! Official Artist Portrait"
+           class="w-full h-full object-cover object-center animate-kenburns opacity-80" />
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/70"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(8,11,8,0.75)_100%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15">
+        <span class="w-2 h-2 rounded-full bg-limepulse animate-pulse"></span>
+        <span id="intro-canvas-badge" class="font-mono text-[11px] uppercase tracking-[0.18em] text-offwhite">08s Visual Canvas • Live</span>
+        <span id="intro-loop-timer" class="font-mono text-[11px] text-limepulse font-bold">00:00 / 00:08</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="intro-mute-btn" onclick="toggleIntroMute()" class="hidden px-3 py-1.5 rounded-full bg-obsidian/75 hover:bg-obsidian backdrop-blur-md border border-white/15 font-mono text-[11px] uppercase tracking-wider text-offwhite transition-colors">
+          Unmute
+        </button>
+        <button onclick="jumpToSection('merch-section')" class="px-3.5 py-1.5 rounded-full bg-obsidian/75 hover:bg-white/15 backdrop-blur-md border border-white/15 font-mono text-[11px] uppercase tracking-wider text-offwhite/90 transition-colors">
+          Skip to Shop ↓
+        </button>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 my-auto py-12 flex flex-col items-start">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald/15 border border-emerald/40 text-limepulse font-mono text-[11px] uppercase tracking-[0.2em] mb-4">
+        <span id="hero-eyebrow-text">LUCKYYAYWORLD.COM • OFFICIAL DROP</span>
+      </div>
+
+      <h1 id="hero-headline-text" class="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight leading-[0.94] text-offwhite uppercase max-w-4xl drop-shadow-[0_6px_30px_rgba(0,0,0,0.65)]">
+        I’M LUCKY YAY!
+      </h1>
+
+      <p id="hero-subheadline-text" class="mt-4 text-lg sm:text-2xl text-offwhite/90 font-medium max-w-xl leading-snug">
+        Music. Style. Good Energy. My heart is green.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <button onclick="jumpToSection('ep-section')" class="px-7 py-4 rounded-full bg-emerald hover:bg-limepulse text-obsidian font-display font-extrabold text-sm sm:text-base uppercase tracking-wider transition-all shadow-[0_0_30px_rgba(0,200,83,0.4)]">
+          Enter The World
+        </button>
+        <button onclick="jumpToSection('merch-section')" class="px-7 py-4 rounded-full bg-obsidian/80 hover:bg-white/15 backdrop-blur-md border border-white/25 text-offwhite font-mono font-bold text-xs sm:text-sm uppercase tracking-widest transition-all">
+          Shop Merch
+        </button>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-6">
+      <div class="w-full h-1 bg-white/15 rounded-full overflow-hidden">
+        <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-emerald to-limepulse w-0 transition-all duration-150"></div>
+      </div>
+      <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-offwhite/60">
+        <span>Scroll to Explore</span>
+        <span>Etsako • Lagos • Worldwide</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 1: THE EP SPOTLIGHT
+       ========================================================= -->
+  <section id="ep-section" class="relative py-20 sm:py-28 px-4 sm:px-6 border-b border-white/10 bg-gradient-to-b from-obsidian via-deepforest/30 to-obsidian">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-5">
+        <div class="relative aspect-square w-full max-w-md mx-auto rounded-2xl overflow-hidden border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.75)] bg-charcoal">
+          <img id="ep-cover-img"
+               src="opening cover.jpeg"
+               data-candidates="opening cover.jpeg|opening cover_2.jpeg|I'm Lucky Yay!.jpg|I'm Lucky Yay!_2.jpg"
+               alt="Lucky Yay! Official EP Cover Art"
+               class="w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 font-mono text-[10px] uppercase tracking-widest text-limepulse">
+            Official EP Artwork
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-xs uppercase tracking-[0.18em] text-limepulse">
+          <span>NEW PROJECT • 06 TRACKS</span>
+        </div>
+
+        <h2 id="ep-title-text" class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight leading-none text-offwhite">
+          LUCKY YAY! — THE EP
+        </h2>
+
+        <p id="ep-description-text" class="text-base sm:text-lg text-offwhite/80 leading-relaxed max-w-2xl">
+          Six unfiltered records blending Etsako heritage, vulnerability, and radiant Afrobeats energy. Stream the complete EP across all digital platforms or swipe through each track canvas below.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a id="ep-main-stream-btn" href="https://onerpm.link/imluckyyay" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-emerald hover:bg-limepulse text-obsidian font-display font-extrabold text-sm sm:text-base uppercase tracking-wider transition-all shadow-[0_0_28px_rgba(0,200,83,0.35)]">
+            <span>TAP HERE TO LISTEN</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+
+          <a id="ep-spotify-btn" href="https://onerpm.link/imluckyyay" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs uppercase tracking-wider text-offwhite transition-colors">
+            Spotify
+          </a>
+
+          <a id="ep-apple-btn" href="https://onerpm.link/imluckyyay" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs uppercase tracking-wider text-offwhite transition-colors">
+            Apple Music
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: 6-TRACK HORIZONTAL SWIPE TRACKLIST + 8s CANVASES
+       ========================================================= -->
+  <section id="tracklist-section" class="py-20 sm:py-28 border-b border-white/10 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-limepulse">SWIPE TRACKS • 08s VISUAL CANVASES</span>
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-offwhite">
+          THE TRACKLIST
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="scrollTrackCarousel(-1)" aria-label="Previous Track" class="w-11 h-11 rounded-full bg-white/5 hover:bg-emerald hover:text-obsidian border border-white/15 flex items-center justify-center transition-colors">
+          ←
+        </button>
+        <button onclick="scrollTrackCarousel(1)" aria-label="Next Track" class="w-11 h-11 rounded-full bg-white/5 hover:bg-emerald hover:text-obsidian border border-white/15 flex items-center justify-center transition-colors">
+          →
+        </button>
+      </div>
+    </div>
+
+    <div id="tracklist-carousel" class="track-carousel flex gap-6 overflow-x-auto no-scrollbar px-4 sm:px-6 max-w-7xl mx-auto pb-4"></div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: ARTIST BIOGRAPHY
+       ========================================================= -->
+  <section id="about-section" class="py-20 sm:py-28 px-4 sm:px-6 border-b border-white/10 bg-charcoal/50">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-5">
+        <div class="photo-card aspect-[4/5] w-full max-w-md mx-auto rounded-2xl border border-white/15 shadow-2xl">
+          <img id="bio-portrait-img"
+               src="WhatsApp Image 2026-11-26 at 13.57.18 (2).jpeg"
+               data-candidates="WhatsApp Image 2026-11-26 at 13.57.18 (2).jpeg|WhatsApp Image 2026-11-26 at 13.57.18 (2)_2.jpeg|Yay pin_2.jpeg"
+               alt="Lucky Yay! Portrait in Traditional Cap and Coral Beads"
+               class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald/15 border border-emerald/35 font-mono text-xs uppercase tracking-[0.18em] text-limepulse">
+          <span id="bio-origin-badge">ETSAKO, EDO STATE • NIGERIA</span>
+        </div>
+
+        <h2 id="bio-headline-text" class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight leading-[1.05] text-offwhite">
+          I'm Lucky Yay! My heart is green
+        </h2>
+
+        <div id="bio-body-container" class="space-y-4 text-base sm:text-lg text-offwhite/85 leading-relaxed">
+          <p>
+            Lucky Yay! (born Aliyu Abdullahi Umar) is a Nigerian artist redefining what it means to be seen in Afrobeats. Raised in Etsako, Edo State by his grandmother, Lucky Yay!'s story is rooted in resilience, cultural depth, and emotional honesty.
+          </p>
+          <p>
+            His music lives at the intersection of vulnerability and hope where insecurity is not hidden, but healed. His name, "Lucky" (gifted to him by his grandmother) is rooted in intention. The exclamation mark is also a declaration that joy exists, even after darkness.
+          </p>
+        </div>
+
+        <div class="pt-3 grid grid-cols-3 gap-4 border-t border-white/10">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-offwhite/50">Roots</div>
+            <div class="font-display font-bold text-base sm:text-lg text-limepulse mt-0.5">Etsako, Edo</div>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-offwhite/50">Essence</div>
+            <div class="font-display font-bold text-base sm:text-lg text-offwhite mt-0.5">Heart Is Green</div>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-offwhite/50">World</div>
+            <div class="font-display font-bold text-base sm:text-lg text-emerald mt-0.5">luckyyayworld</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: EDITORIAL PHOTO GALLERY
+       ========================================================= -->
+  <section id="gallery-section" class="py-20 sm:py-28 px-4 sm:px-6 border-b border-white/10 bg-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-limepulse">CAMPAIGN ARCHIVE • UNALTERED PHOTOGRAPHY</span>
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-offwhite">
+          THE WORLD OF LUCKY YAY!
+        </h2>
+      </div>
+
+      <div id="editorial-gallery-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5: MERCHANDISE STOREFRONT (NGN PRICING + COLOR TINT)
+       ========================================================= -->
+  <section id="merch-section" class="py-20 sm:py-28 px-4 sm:px-6 border-b border-white/10 bg-gradient-to-b from-obsidian via-charcoal/40 to-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-limepulse">LIMITED STREETWEAR CAPSULE • NGN (₦)</span>
+          <h2 id="merch-heading-text" class="mt-2 font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-offwhite">
+            WEAR THE FEELING.
+          </h2>
+        </div>
+
+        <div id="collection-tabs" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <div id="merch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6: SOCIAL MEDIA ("LET’S BE FRIENDS.")
+       ========================================================= -->
+  <section id="social-section" class="py-20 sm:py-24 px-4 sm:px-6 border-b border-white/10 bg-charcoal/40">
+    <div class="max-w-5xl mx-auto text-center space-y-6">
+      <span class="font-mono text-xs uppercase tracking-[0.2em] text-limepulse">CONNECT WITH LUCKY YAY!</span>
+      <h2 id="social-heading-text" class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight text-offwhite">
+        LET’S BE FRIENDS.
+      </h2>
+      <p id="social-subtext" class="text-base sm:text-lg text-offwhite/80 max-w-xl mx-auto">
+        Follow Lucky Yay! and be part of the journey.
+      </p>
+
+      <div id="social-links-grid" class="pt-4 flex flex-wrap items-center justify-center gap-3.5"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 7: NEWSLETTER SUBSCRIPTION ("STAY IN THE LOOP.")
+       ========================================================= -->
+  <section id="newsletter-section" class="py-20 sm:py-28 px-4 sm:px-6 border-b border-white/10 bg-gradient-to-br from-deepforest/55 via-obsidian to-obsidian">
+    <div class="max-w-3xl mx-auto rounded-3xl p-8 sm:p-12 bg-charcoal/90 border border-white/15 shadow-2xl text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald/15 border border-emerald/40 font-mono text-[11px] uppercase tracking-[0.2em] text-limepulse">
+        <span>INNER CIRCLE • EARLY ACCESS</span>
+      </div>
+
+      <h2 id="newsletter-heading-text" class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-offwhite">
+        STAY IN THE LOOP.
+      </h2>
+
+      <p id="newsletter-body-text" class="text-sm sm:text-base text-offwhite/80 leading-relaxed max-w-2xl mx-auto">
+        Subscribe to my newsletter to stay updated on new music, upcoming releases, exclusive merchandise, upcoming shows, events, behind-the-scenes moments and everything happening in my world.
+      </p>
+
+      <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="max-w-lg mx-auto flex flex-col sm:flex-row gap-3 pt-2">
+        <input type="email" id="newsletter-email-input" required placeholder="Enter your email address..."
+               class="flex-1 px-5 py-4 rounded-full bg-obsidian border border-white/20 text-offwhite placeholder:text-offwhite/40 focus:outline-none focus:border-limepulse text-sm" />
+        <button type="submit" id="newsletter-submit-btn"
+                class="px-8 py-4 rounded-full bg-emerald hover:bg-limepulse text-obsidian font-display font-extrabold text-sm uppercase tracking-wider transition-all shrink-0 shadow-[0_0_24px_rgba(0,200,83,0.35)]">
+          SUBSCRIBE
+        </button>
+      </form>
+
+      <div id="newsletter-feedback" class="hidden text-sm font-mono p-3.5 rounded-xl border"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="py-14 px-4 sm:px-6 bg-obsidian text-offwhite/75">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+      <div class="md:col-span-2 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-emerald"></span>
+          <span class="font-display font-extrabold text-xl text-offwhite">LUCKY YAY!</span>
+        </div>
+        <p class="text-sm text-offwhite/65 max-w-md">
+          I'm Lucky Yay! My heart is green. Official music, visual world, and limited streetwear capsule at <span class="text-limepulse font-mono">luckyyayworld.com</span>.
+        </p>
+        <div id="footer-social-icons" class="pt-2 flex flex-wrap items-center gap-2.5"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="font-mono text-xs uppercase tracking-widest text-offwhite">Quick Links</div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#ep-section" class="hover:text-limepulse transition-colors">Lucky Yay! — The EP</a></li>
+          <li><a href="#tracklist-section" class="hover:text-limepulse transition-colors">06-Track Canvas Experience</a></li>
+          <li><a href="#merch-section" class="hover:text-limepulse transition-colors">Merchandise Store</a></li>
+          <li><a href="#newsletter-section" class="hover:text-limepulse transition-colors">Join Newsletter</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="font-mono text-xs uppercase tracking-widest text-offwhite">Store &amp; Support</div>
+        <ul class="space-y-2 text-sm">
+          <li><button onclick="openCartDrawer()" class="hover:text-limepulse transition-colors">Shopping Bag</button></li>
+          <li><a href="https://wa.me/2348138752121" target="_blank" rel="noopener noreferrer" class="hover:text-limepulse transition-colors">WhatsApp Order Desk</a></li>
+          <li><button onclick="openAdminPortal()" class="text-offwhite/45 hover:text-limepulse font-mono text-xs uppercase tracking-wider transition-colors">Admin CMS Login</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-offwhite/50">
+      <span>© <span id="footer-year">2026</span> Lucky Yay! All Rights Reserved.</span>
+      <span>luckyyayworld.com • Built with Green Heart</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SHOPPING BAG & UBA BANK + WHATSAPP CHECKOUT DRAWER
+       ========================================================= -->
+  <div id="cart-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-charcoal border-l border-white/15 h-full flex flex-col justify-between overflow-hidden">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-limepulse">LUCKY YAY! STORE</span>
+          <h3 class="font-display font-extrabold text-xl uppercase text-offwhite">Your Bag</h3>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-offwhite">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <div id="checkout-form-section" class="space-y-4 pt-4 border-t border-white/10">
+          <div class="font-mono text-xs uppercase tracking-widest text-limepulse">Delivery &amp; Customer Details</div>
+
+          <div class="space-y-3">
+            <input type="text" id="cust-name" placeholder="Full Name *" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-offwhite focus:outline-none focus:border-limepulse" />
+            <input type="tel" id="cust-phone" placeholder="Phone / WhatsApp Number *" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-offwhite focus:outline-none focus:border-limepulse" />
+            <input type="email" id="cust-email" placeholder="Email Address (optional)" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-offwhite focus:outline-none focus:border-limepulse" />
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase tracking-wider text-offwhite/65 mb-1.5">Delivery Zone</label>
+              <select id="delivery-zone-select" onchange="renderCart()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-offwhite focus:outline-none focus:border-limepulse">
+                <option value="0" data-label="Store Pickup (Lagos)">Store Pickup (Lagos) — ₦0</option>
+                <option value="3500" data-label="Lagos Island Delivery" selected>Lagos Island Delivery — ₦3,500</option>
+                <option value="4500" data-label="Lagos Mainland Delivery">Lagos Mainland Delivery — ₦4,500</option>
+                <option value="6500" data-label="South-West (Edo, Ogun, Oyo, etc.)">South-West (Edo, Ogun, Oyo, etc.) — ₦6,500</option>
+                <option value="8000" data-label="Abuja & Nationwide Dispatch">Abuja &amp; Nationwide Dispatch — ₦8,000</option>
+              </select>
+            </div>
+
+            <textarea id="cust-address" rows="2" placeholder="Full Street Delivery Address & Landmark *" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-offwhite focus:outline-none focus:border-limepulse"></textarea>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-deepforest/60 border border-emerald/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-limepulse">Official Bank Transfer</span>
+              <button type="button" onclick="copyBankDetails()" class="px-2.5 py-1 rounded bg-emerald text-obsidian font-mono font-bold text-[10px] uppercase">Copy Acct</button>
+            </div>
+            <div class="font-display font-extrabold text-lg text-offwhite">UBA Bank • 2182369056</div>
+            <div class="font-mono text-xs text-offwhite/85">Account Name: Aliyu Umar Abdullahi</div>
+            <p class="text-[11px] text-offwhite/70 leading-relaxed">
+              Transfer the exact total below, then tap <strong>Confirm Order &amp; Send Receipt on WhatsApp</strong> to send your payment proof directly to <span class="text-limepulse font-mono">08138752121</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 border-t border-white/10 bg-obsidian space-y-3">
+        <div class="flex justify-between text-xs font-mono text-offwhite/70">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₦0</span>
+        </div>
+        <div class="flex justify-between text-xs font-mono text-offwhite/70">
+          <span>Delivery</span>
+          <span id="cart-delivery">₦3,500</span>
+        </div>
+        <div class="flex justify-between text-base font-display font-extrabold text-limepulse pt-1 border-t border-white/10">
+          <span>TOTAL</span>
+          <span id="cart-total">₦3,500</span>
+        </div>
+
+        <button onclick="submitCheckoutOrder()" class="w-full py-4 rounded-full bg-emerald hover:bg-limepulse text-obsidian font-display font-extrabold text-sm uppercase tracking-wider transition-all shadow-[0_0_24px_rgba(0,200,83,0.35)]">
+          Confirm Order &amp; Send Receipt on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECURE FIREBASE ADMIN CMS PORTAL (CUSTOM CLAIMS ENFORCED)
+       ========================================================= -->
+  <div id="admin-cms-modal" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-lg overflow-y-auto">
+    <div class="min-h-screen max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/15">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald"></span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-limepulse">LUCKY YAY! • ADMIN CONTROL PANEL</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase text-offwhite mt-1">
+            luckyyayworld.com CMS
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span id="cms-auth-badge" class="hidden px-3 py-1.5 rounded-full bg-emerald/15 border border-emerald/40 font-mono text-[11px] text-limepulse">
+            Claim: admin: true Verified
+          </span>
+          <button id="cms-logout-btn" onclick="adminSignOut()" class="hidden px-4 py-2 rounded-full bg-crimson/20 hover:bg-crimson/35 border border-crimson/50 font-mono text-xs uppercase text-offwhite">
+            Sign Out
+          </button>
+          <button onclick="closeAdminPortal()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 font-mono text-xs uppercase text-offwhite">
+            Close ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-login-gate" class="max-w-md mx-auto my-12 p-7 sm:p-8 rounded-3xl bg-charcoal border border-white/15 shadow-2xl space-y-6">
+        <div class="space-y-2">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-limepulse">RESTRICTED ACCESS</span>
+          <h3 class="font-display font-extrabold text-2xl uppercase text-offwhite">Administrator Sign In</h3>
+          <p class="text-xs text-offwhite/70 leading-relaxed">
+            Restricted exclusively to the verified Firebase administrator account (<span class="font-mono text-offwhite">wizmel851@gmail.com</span>) with server-assigned <span class="font-mono text-limepulse">admin: true</span> custom claim. Public registration is disabled.
+          </p>
+        </div>
+
+        <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-offwhite/70 mb-1.5">Administrator Email</label>
+            <input type="email" id="admin-email-input" value="wizmel851@gmail.com" required
+                   class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/20 text-sm text-offwhite focus:outline-none focus:border-limepulse" />
+          </div>
+
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-offwhite/70 mb-1.5">Password</label>
+            <input type="password" id="admin-password-input" required placeholder="Enter your Firebase password"
+                   class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/20 text-sm text-offwhite focus:outline-none focus:border-limepulse" />
+          </div>
+
+          <div id="admin-login-error" class="hidden p-3 rounded-xl bg-crimson/20 border border-crimson/50 text-xs font-mono text-offwhite"></div>
+          <div id="admin-login-info" class="hidden p-3 rounded-xl bg-emerald/20 border border-emerald/50 text-xs font-mono text-limepulse"></div>
+
+          <button type="submit" id="admin-login-submit-btn"
+                  class="w-full py-3.5 rounded-full bg-emerald hover:bg-limepulse text-obsidian font-display font-extrabold text-sm uppercase tracking-wider transition-all">
+            Verify Claim &amp; Enter CMS
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <button type="button" onclick="sendAdminPasswordReset()" class="font-mono text-limepulse hover:underline">
+            Forgot Password? Send Reset Email
+          </button>
+          <button type="button" onclick="toggleFirebaseConfigBox()" class="font-mono text-offwhite/60 hover:text-offwhite">
+            Configure Firebase Keys
+          </button>
+        </div>
+
+        <div id="login-firebase-config-box" class="hidden pt-3 border-t border-white/10 space-y-2.5">
+          <div class="font-mono text-[11px] uppercase text-offwhite/75">Paste Firebase Web App Config (JSON)</div>
+          <textarea id="login-firebase-json" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'
+                    class="w-full p-3 rounded-xl bg-obsidian border border-white/15 font-mono text-xs text-offwhite"></textarea>
+          <button type="button" onclick="saveFirebaseConfigFromInput('login-firebase-json')" class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 font-mono text-xs uppercase text-offwhite">
+            Save &amp; Initialize Firebase
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-dashboard-workspace" class="hidden mt-6 space-y-6">
+        <div class="p-4 rounded-2xl bg-charcoal border border-white/15 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs font-mono text-offwhite/75">
+            Signed in as <span id="cms-active-email" class="text-limepulse font-bold">wizmel851@gmail.com</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="exportSiteJsonBackup()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 font-mono text-xs uppercase text-offwhite">
+              Export JSON Backup
+            </button>
+            <button onclick="publishToCloud()" id="publish-live-btn" class="px-6 py-2.5 rounded-full bg-emerald hover:bg-limepulse text-obsidian font-display font-extrabold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(0,200,83,0.35)]">
+              Publish Live to Firestore
+            </button>
+          </div>
+        </div>
+
+        <div id="cms-status-banner" class="hidden p-3.5 rounded-xl font-mono text-xs border"></div>
+
+        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+          <button onclick="switchCmsTab('hero')" data-cms-tab="hero" class="cms-tab-btn px-4 py-2 rounded-full bg-emerald text-obsidian font-mono font-bold text-xs uppercase">1. Hero &amp; 8s Intro</button>
+          <button onclick="switchCmsTab('ep')" data-cms-tab="ep" class="cms-tab-btn px-4 py-2 rounded-full bg-white/5 text-offwhite font-mono text-xs uppercase">2. EP &amp; 06 Tracks</button>
+          <button onclick="switchCmsTab('merch')" data-cms-tab="merch" class="cms-tab-btn px-4 py-2 rounded-full bg-white/5 text-offwhite font-mono text-xs uppercase">3. Merch &amp; Collections</button>
+          <button onclick="switchCmsTab('bio')" data-cms-tab="bio" class="cms-tab-btn px-4 py-2 rounded-full bg-white/5 text-offwhite font-mono text-xs uppercase">4. Bio &amp; Gallery</button>
+          <button onclick="switchCmsTab('socials')" data-cms-tab="socials" class="cms-tab-btn px-4 py-2 rounded-full bg-white/5 text-offwhite font-mono text-xs uppercase">5. Socials &amp; Newsletter</button>
+          <button onclick="switchCmsTab('orders')" data-cms-tab="orders" class="cms-tab-btn px-4 py-2 rounded-full bg-white/5 text-offwhite font-mono text-xs uppercase">6. Orders &amp; Subscribers</button>
+          <button onclick="switchCmsTab('backup')" data-cms-tab="backup" class="cms-tab-btn px-4 py-2 rounded-full bg-white/5 text-offwhite font-mono text-xs uppercase">7. Firebase &amp; Backup</button>
+        </div>
+
+        <div id="cms-panel-container" class="p-6 rounded-3xl bg-charcoal border border-white/15"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & FIREBASE CUSTOM CLAIMS INTEGRATION
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      sendPasswordResetEmail
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      collection,
+      addDoc,
+      getDocs,
+      updateDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js';
+
+    const AUTHORIZED_ADMIN_EMAIL = 'wizmel851@gmail.com';
+    const STORAGE_KEY_CONTENT = 'luckyyay_site_content_v3';
+    const STORAGE_KEY_FB_CONFIG = 'luckyyay_firebase_config_v1';
+    const STORAGE_KEY_CART = 'luckyyay_cart_v1';
+    const STORAGE_KEY_LOCAL_ORDERS = 'luckyyay_local_orders_v1';
+    const STORAGE_KEY_LOCAL_SUBS = 'luckyyay_local_subs_v1';
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: '',
+      authDomain: '',
+      projectId: '',
+      storageBucket: '',
+      messagingSenderId: '',
+      appId: ''
+    };
+
+    function getActiveFirebaseConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_FB_CONFIG);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        }
+      } catch (_) {}
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbStorage = null;
+    let verifiedAdminUser = null;
+
+    function initFirebaseServices() {
+      const cfg = getActiveFirebaseConfig();
+      if (!cfg || !cfg.apiKey || !cfg.projectId) {
+        return false;
+      }
+      try {
+        fbApp = getApps().length ? getApps()[0] : initializeApp(cfg);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+        fbStorage = getStorage(fbApp);
+
+        onAuthStateChanged(fbAuth, async (user) => {
+          if (!user) {
+            verifiedAdminUser = null;
+            updateAdminAuthUI(false);
+            return;
+          }
+          const ok = await verifyAdminCustomClaim(user);
+          if (ok) {
+            verifiedAdminUser = user;
+            updateAdminAuthUI(true);
+          } else {
+            verifiedAdminUser = null;
+            await signOut(fbAuth);
+            updateAdminAuthUI(false, 'Access Denied: Account lacks verified email or server-assigned admin: true custom claim.');
+          }
+        });
+        return true;
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        return false;
+      }
+    }
+
+    async function verifyAdminCustomClaim(user) {
+      if (!user || !user.email) return false;
+      if (user.email.toLowerCase() !== AUTHORIZED_ADMIN_EMAIL) return false;
+      if (!user.emailVerified) return false;
+      try {
+        const idTokenResult = await user.getIdTokenResult(true);
+        return idTokenResult.claims && idTokenResult.claims.admin === true;
+      } catch (err) {
+        console.error('Token claim check failed:', err);
+        return false;
+      }
+    }
+
+    async function isAuthorizedFirebaseAdmin() {
+      if (!fbAuth || !fbAuth.currentUser) return false;
+      return await verifyAdminCustomClaim(fbAuth.currentUser);
+    }
+
+    const DEFAULT_SITE_DATA = {
+      hero: {
+        eyebrow: 'LUCKYYAYWORLD.COM • OFFICIAL DROP',
+        headline: 'I’M LUCKY YAY!',
+        subheadline: 'Music. Style. Good Energy. My heart is green.',
+        introVideoUrl: '',
+        introImage: 'Yay pin_2.jpeg',
+      },
+      ep: {
+        title: 'LUCKY YAY! — THE EP',
+        description: 'Six unfiltered records blending Etsako heritage, vulnerability, and radiant Afrobeats energy. Stream the complete EP across all digital platforms or swipe through each track canvas below.',
+        coverImage: 'opening cover.jpeg',
+        mainStreamUrl: 'https://onerpm.link/imluckyyay',
+        spotifyUrl: 'https://onerpm.link/imluckyyay',
+        appleMusicUrl: 'https://onerpm.link/imluckyyay',
+      },
+      tracks: [
+        { number: '01/06', title: 'Good Ole Days', duration: '02:48', canvasUrl: '', coverImage: 'opening cover.jpeg', spotifyUrl: 'https://onerpm.link/imluckyyay', appleMusicUrl: 'https://onerpm.link/imluckyyay' },
+        { number: '02/06', title: 'Loyal', duration: '02:36', canvasUrl: '', coverImage: 'opening cover.jpeg', spotifyUrl: 'https://onerpm.link/imluckyyay', appleMusicUrl: 'https://onerpm.link/imluckyyay' },
+        { number: '03/06', title: 'My Typa Girl', duration: '02:54', canvasUrl: '', coverImage: 'opening cover.jpeg', spotifyUrl: 'https://onerpm.link/imluckyyay', appleMusicUrl: 'https://onerpm.link/imluckyyay' },
+        { number: '04/06', title: 'Clingy Baby', duration: '02:41', canvasUrl: '', coverImage: 'opening cover.jpeg', spotifyUrl: 'https://onerpm.link/imluckyyay', appleMusicUrl: 'https://onerpm.link/imluckyyay' },
+        { number: '05/06', title: 'Danciya', duration: '03:02', canvasUrl: '', coverImage: 'opening cover.jpeg', spotifyUrl: 'https://onerpm.link/imluckyyay', appleMusicUrl: 'https://onerpm.link/imluckyyay' },
+        { number: '06/06', title: 'Ganga!', duration: '02:50', canvasUrl: '', coverImage: 'opening cover.jpeg', spotifyUrl: 'https://onerpm.link/imluckyyay', appleMusicUrl: 'https://onerpm.link/imluckyyay' },
+      ],
+      bio: {
+        origin: 'ETSAKO, EDO STATE • NIGERIA',
+        headline: "I'm Lucky Yay! My heart is green",
+        portraitImage: 'WhatsApp Image 2026-11-26 at 13.57.18 (2).jpeg',
+        paragraphs: [
+          "Lucky Yay! (born Aliyu Abdullahi Umar) is a Nigerian artist redefining what it means to be seen in Afrobeats. Raised in Etsako, Edo State by his grandmother, Lucky Yay!'s story is rooted in resilience, cultural depth, and emotional honesty.",
+          'His music lives at the intersection of vulnerability and hope where insecurity is not hidden, but healed. His name, "Lucky" (gifted to him by his grandmother) is rooted in intention. The exclamation mark is also a declaration that joy exists, even after darkness.'
+        ]
+      },
+      gallery: [
+        { image: 'WhatsApp Image 2026-11-26 at 13.57.18.jpeg', caption: 'BLUE ROOM SESSIONS • LAGOS' },
+        { image: 'WhatsApp Image 2026-11-26 at 13.57.18 (1).jpeg', caption: 'HEART IS GREEN • STUDIO PORTRAIT' },
+        { image: 'WhatsApp Image 2026-11-26 at 13.57.18 (2).jpeg', caption: 'ETSAKO HERITAGE • CORAL & CROWN' },
+      ],
+      merchHeading: 'WEAR THE FEELING.',
+      collections: ['All', 'Two-Piece Sets', 'Hoodies', 'Tops & Vests', 'Bottoms'],
+      products: [
+        {
+          id: 'prod-two-piece',
+          name: 'Lucky Yay! Two-Piece Crop Set',
+          collection: 'Two-Piece Sets',
+          price: 27000,
+          description: 'Signature fitted crop top & matching flare shorts with Lucky Yay! emblem.',
+          image: 'pink two piece.jpeg',
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'Signature Pink', hex: '' },
+            { name: 'Emerald Green', hex: '#00C853' },
+            { name: 'Obsidian Black', hex: '#141714' },
+            { name: 'Lime Pulse', hex: '#AEEA00' },
+          ],
+          inStock: true
+        },
+        {
+          id: 'prod-hoodie',
+          name: 'Greenade Heavyweight Hoodie',
+          collection: 'Hoodies',
+          price: 50000,
+          description: '480gsm luxury cotton fleece hoodie with puff-print chest & back graphics.',
+          image: 'pink hoodie.jpeg',
+          sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+          colors: [
+            { name: 'Blush Pink', hex: '' },
+            { name: 'Forest Green', hex: '#0D4A22' },
+            { name: 'Obsidian Black', hex: '#121512' },
+            { name: 'Citrus Amber', hex: '#FFAB00' },
+          ],
+          inStock: true
+        },
+        {
+          id: 'prod-vest',
+          name: 'Heart Is Green Cropped Vest',
+          collection: 'Tops & Vests',
+          price: 20000,
+          description: 'Ribbed athletic tank top featuring front Lucky Yay! crest.',
+          image: 'vest green.jpeg',
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'Lucky Lime', hex: '' },
+            { name: 'Blush Pink', hex: '#F48FB1' },
+            { name: 'Obsidian Black', hex: '#141714' },
+            { name: 'Off-White', hex: '#F4F6F0' },
+          ],
+          inStock: true
+        },
+        {
+          id: 'prod-tshirt',
+          name: 'Lucky Yay! Graphic Tee',
+          collection: 'Tops & Vests',
+          price: 10000,
+          description: 'Relaxed heavyweight cotton crewneck t-shirt with front & back artwork.',
+          image: 'pink vesttt.jpeg',
+          sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+          colors: [
+            { name: 'Signature Rose', hex: '' },
+            { name: 'Emerald Green', hex: '#00C853' },
+            { name: 'Obsidian Black', hex: '#141714' },
+          ],
+          inStock: true
+        },
+        {
+          id: 'prod-bum-shorts',
+          name: 'Lucky Yay! Signature Bum Shorts',
+          collection: 'Bottoms',
+          price: 15000,
+          description: 'Contoured stretch-cotton shorts with side emblem detailing.',
+          image: 'pink two piece.jpeg',
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'Signature Pink', hex: '' },
+            { name: 'Emerald Green', hex: '#00C853' },
+            { name: 'Obsidian Black', hex: '#141714' },
+          ],
+          inStock: true
+        }
+      ],
+      socials: [
+        { platform: 'Instagram', handle: '@imluckyyay', url: 'https://instagram.com/' },
+        { platform: 'TikTok', handle: '@imluckyyay', url: 'https://tiktok.com/' },
+        { platform: 'X (Twitter)', handle: '@imluckyyay', url: 'https://x.com/' },
+        { platform: 'YouTube', handle: 'Lucky Yay!', url: 'https://youtube.com/' },
+        { platform: 'Spotify', handle: 'Lucky Yay!', url: 'https://onerpm.link/imluckyyay' },
+        { platform: 'Apple Music', handle: 'Lucky Yay!', url: 'https://onerpm.link/imluckyyay' },
+      ],
+      newsletter: {
+        heading: 'STAY IN THE LOOP.',
+        body: 'Subscribe to my newsletter to stay updated on new music, upcoming releases, exclusive merchandise, upcoming shows, events, behind-the-scenes moments and everything happening in my world.',
+      }
+    };
+
+    let siteData = loadSiteDataFromLocal();
+    let activeCollection = 'All';
+    let selectedProductVariants = {};
+    let cart = loadCart();
+    let currentCmsTab = 'hero';
+
+    function loadSiteDataFromLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CONTENT);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_SITE_DATA, ...parsed };
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+    }
+
+    function saveSiteDataLocally() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CONTENT, JSON.stringify(siteData));
+      } catch (_) {}
+    }
+
+    async function loadLiveContentFromFirestore() {
+      if (!fbDb) return;
+      try {
+        const snap = await getDoc(doc(fbDb, 'site_content', 'live'));
+        if (snap.exists()) {
+          siteData = { ...DEFAULT_SITE_DATA, ...snap.data() };
+          saveSiteDataLocally();
+          renderFullStorefront();
+        }
+      } catch (err) {
+        console.warn('Using local site snapshot:', err.message);
+      }
+    }
+
+    function attachImageFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackWired) return;
+      imgEl.dataset.fallbackWired = '1';
+      const candidates = (imgEl.dataset.candidates || '').split('|').filter(Boolean);
+      let idx = 0;
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        }
+      };
+    }
+
+    function renderHero() {
+      document.getElementById('hero-eyebrow-text').textContent = siteData.hero.eyebrow;
+      document.getElementById('hero-headline-text').textContent = siteData.hero.headline;
+      document.getElementById('hero-subheadline-text').textContent = siteData.hero.subheadline;
+
+      const video = document.getElementById('intro-canvas-video');
+      const fallbackImg = document.getElementById('intro-fallback-photo');
+      const muteBtn = document.getElementById('intro-mute-btn');
+      const badge = document.getElementById('intro-canvas-badge');
+
+      fallbackImg.src = siteData.hero.introImage || 'Yay pin_2.jpeg';
+      attachImageFallback(fallbackImg);
+
+      if (siteData.hero.introVideoUrl && siteData.hero.introVideoUrl.trim() !== '') {
+        video.src = siteData.hero.introVideoUrl.trim();
+        video.classList.remove('hidden');
+        fallbackImg.classList.add('hidden');
+        muteBtn.classList.remove('hidden');
+        badge.textContent = '08s Video Canvas • Live';
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+        video.classList.add('hidden');
+        fallbackImg.classList.remove('hidden');
+        muteBtn.classList.add('hidden');
+        badge.textContent = '08s Visual Canvas • Live';
+      }
+    }
+
+    setInterval(() => {
+      const video = document.getElementById('intro-canvas-video');
+      const timerEl = document.getElementById('intro-loop-timer');
+      const barEl = document.getElementById('intro-progress-bar');
+      let sec = 0;
+      if (video && !video.classList.contains('hidden') && !isNaN(video.currentTime)) {
+        sec = Math.floor(video.currentTime % 8);
+      } else {
+        sec = Math.floor((Date.now() / 1000) % 8);
+      }
+      if (timerEl) timerEl.textContent = `00:0${sec} / 00:08`;
+      if (barEl) barEl.style.width = `${((sec + 1) / 8) * 100}%`;
+    }, 250);
+
+    window.toggleIntroMute = function () {
+      const video = document.getElementById('intro-canvas-video');
+      const btn = document.getElementById('intro-mute-btn');
+      if (!video) return;
+      video.muted = !video.muted;
+      btn.textContent = video.muted ? 'Unmute' : 'Mute';
+    };
+
+    window.jumpToSection = function (id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    function renderEpSection() {
+      document.getElementById('ep-title-text').textContent = siteData.ep.title;
+      document.getElementById('ep-description-text').textContent = siteData.ep.description;
+      const cover = document.getElementById('ep-cover-img');
+      cover.src = siteData.ep.coverImage || 'opening cover.jpeg';
+      attachImageFallback(cover);
+
+      document.getElementById('ep-main-stream-btn').href = siteData.ep.mainStreamUrl || 'https://onerpm.link/imluckyyay';
+      document.getElementById('ep-spotify-btn').href = siteData.ep.spotifyUrl || siteData.ep.mainStreamUrl;
+      document.getElementById('ep-apple-btn').href = siteData.ep.appleMusicUrl || siteData.ep.mainStreamUrl;
+    }
+
+    function renderTracklist() {
+      const container = document.getElementById('tracklist-carousel');
+      container.innerHTML = siteData.tracks.map((track, idx) => {
+        const hasVideo = track.canvasUrl && track.canvasUrl.trim() !== '';
+        const coverSrc = track.coverImage || siteData.ep.coverImage || 'opening cover.jpeg';
+        return `
+          <article class="track-slide shrink-0 w-[82vw] sm:w-[340px] rounded-3xl bg-charcoal border border-white/15 overflow-hidden flex flex-col justify-between shadow-xl">
+            <div class="relative aspect-square w-full bg-obsidian overflow-hidden">
+              ${hasVideo
+                ? `<video src="${escapeHtml(track.canvasUrl)}" class="w-full h-full object-cover" autoplay muted loop playsinline></video>`
+                : `<img src="${escapeHtml(coverSrc)}" data-candidates="opening cover.jpeg|opening cover_2.jpeg|I'm Lucky Yay!.jpg" alt="${escapeHtml(track.title)}" class="w-full h-full object-cover" />`
+              }
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-black/40"></div>
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 font-mono text-[11px] font-bold text-limepulse">
+                ${escapeHtml(track.number || `0${idx + 1}/06`)}
+              </div>
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 font-mono text-[10px] text-offwhite/80">
+                ${hasVideo ? '08s CANVAS' : escapeHtml(track.duration || '02:45')}
+              </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-offwhite/50">LUCKY YAY! — THE EP</div>
+                <h3 class="font-display font-extrabold text-xl uppercase text-offwhite mt-0.5">${escapeHtml(track.title)}</h3>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <a href="${escapeHtml(track.spotifyUrl || siteData.ep.mainStreamUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-2.5 rounded-full bg-emerald hover:bg-limepulse text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center transition-colors">
+                  Spotify
+                </a>
+                <a href="${escapeHtml(track.appleMusicUrl || siteData.ep.mainStreamUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-offwhite font-mono font-bold text-[11px] uppercase tracking-wider text-center transition-colors">
+                  Apple Music
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('img').forEach(attachImageFallback);
+    }
+
+    window.scrollTrackCarousel = function (dir) {
+      const container = document.getElementById('tracklist-carousel');
+      if (container) container.scrollBy({ left: dir * 350, behavior: 'smooth' });
+    };
+
+    function renderBioAndGallery() {
+      document.getElementById('bio-origin-badge').textContent = siteData.bio.origin;
+      document.getElementById('bio-headline-text').textContent = siteData.bio.headline;
+      const bioImg = document.getElementById('bio-portrait-img');
+      bioImg.src = siteData.bio.portraitImage || 'WhatsApp Image 2026-11-26 at 13.57.18 (2).jpeg';
+      attachImageFallback(bioImg);
+
+      document.getElementById('bio-body-container').innerHTML = (siteData.bio.paragraphs || [])
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join('');
+
+      const galleryGrid = document.getElementById('editorial-gallery-grid');
+      galleryGrid.innerHTML = (siteData.gallery || []).map((item) => `
+        <figure class="photo-card aspect-[4/5] rounded-2xl border border-white/15 shadow-xl">
+          <img src="${escapeHtml(item.image)}" data-candidates="WhatsApp Image 2026-11-26 at 13.57.18.jpeg|WhatsApp Image 2026-11-26 at 13.57.18 (1).jpeg|WhatsApp Image 2026-11-26 at 13.57.18 (2).jpeg" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" />
+          <figcaption class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-obsidian/80 backdrop-blur-md border border-white/10 font-mono text-[10px] uppercase tracking-widest text-offwhite/90">
+            ${escapeHtml(item.caption)}
+          </figcaption>
+        </figure>
+      `).join('');
+
+      galleryGrid.querySelectorAll('img').forEach(attachImageFallback);
+    }
+
+    function renderMerchSection() {
+      document.getElementById('merch-heading-text').textContent = siteData.merchHeading || 'WEAR THE FEELING.';
+
+      const tabsEl = document.getElementById('collection-tabs');
+      const cols = siteData.collections && siteData.collections.length ? siteData.collections : ['All'];
+      if (!cols.includes(activeCollection)) activeCollection = 'All';
+
+      tabsEl.innerHTML = cols.map((col) => {
+        const isActive = col === activeCollection;
+        return `
+          <button onclick="setActiveCollection('${escapeHtml(col)}')"
+                  class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all ${
+                    isActive
+                      ? 'bg-emerald text-obsidian font-bold shadow-[0_0_16px_rgba(0,200,83,0.3)]'
+                      : 'bg-white/5 hover:bg-white/10 text-offwhite/75 border border-white/15'
+                  }">
+            ${escapeHtml(col)}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = activeCollection === 'All'
+        ? siteData.products
+        : siteData.products.filter((p) => p.collection === activeCollection);
+
+      const grid = document.getElementById('merch-grid');
+      grid.innerHTML = filtered.map((prod) => {
+        if (!selectedProductVariants[prod.id]) {
+          selectedProductVariants[prod.id] = {
+            size: (prod.sizes && prod.sizes[1]) || (prod.sizes && prod.sizes[0]) || 'M',
+            colorIdx: 0,
+          };
+        }
+        const state = selectedProductVariants[prod.id];
+        const colors = prod.colors && prod.colors.length ? prod.colors : [{ name: 'Original', hex: '' }];
+        const activeColor = colors[state.colorIdx] || colors[0];
+        const hasTint = activeColor && activeColor.hex && activeColor.hex.trim() !== '';
+
+        return `
+          <div class="rounded-3xl bg-charcoal border border-white/15 overflow-hidden flex flex-col justify-between shadow-xl">
+            <div class="relative aspect-[4/5] w-full bg-obsidian overflow-hidden">
+              <img src="${escapeHtml(prod.image)}" data-candidates="pink two piece.jpeg|pink hoodie.jpeg|vest green.jpeg|pink vesttt.jpeg" alt="${escapeHtml(prod.name)}" class="w-full h-full object-cover" />
+              <div class="garment-tint-layer" style="background-color: ${hasTint ? activeColor.hex : 'transparent'}; opacity: ${hasTint ? '0.68' : '0'};"></div>
+              <div class="garment-shade-layer" style="background-color: ${hasTint ? activeColor.hex : 'transparent'}; opacity: ${hasTint ? '0.22' : '0'};"></div>
+
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 font-mono text-[10px] uppercase tracking-widest text-offwhite/85">
+                ${escapeHtml(prod.collection)}
+              </div>
+              <div class="absolute top-3 right-3 px-3 py-1 rounded-full ${prod.inStock ? 'bg-emerald/90 text-obsidian' : 'bg-crimson text-offwhite'} font-mono font-bold text-[10px] uppercase">
+                ${prod.inStock ? 'In Stock' : 'Sold Out'}
+              </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg uppercase text-offwhite leading-snug">${escapeHtml(prod.name)}</h3>
+                  <p class="text-xs text-offwhite/65 mt-1">${escapeHtml(prod.description || '')}</p>
+                </div>
+                <div class="font-mono font-bold text-lg text-limepulse shrink-0">
+                  ₦${Number(prod.price).toLocaleString()}
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-mono text-offwhite/65">
+                  <span>Color: <strong class="text-offwhite">${escapeHtml(activeColor.name)}</strong></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${colors.map((c, cIdx) => `
+                    <button type="button" onclick="selectProductColor('${prod.id}', ${cIdx})" title="${escapeHtml(c.name)}"
+                            class="w-6 h-6 rounded-full border-2 transition-transform ${state.colorIdx === cIdx ? 'border-limepulse scale-110' : 'border-white/30'}"
+                            style="background-color: ${c.hex || '#F48FB1'};"></button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${(prod.sizes || ['S', 'M', 'L', 'XL']).map((sz) => `
+                  <button type="button" onclick="selectProductSize('${prod.id}', '${escapeHtml(sz)}')"
+                          class="px-3 py-1 rounded-lg font-mono text-xs uppercase border transition-colors ${
+                            state.size === sz
+                              ? 'bg-offwhite text-obsidian border-offwhite font-bold'
+                              : 'bg-obsidian/70 text-offwhite/75 border-white/15 hover:border-white/40'
+                          }">
+                    ${escapeHtml(sz)}
+                  </button>
+                `).join('')}
+              </div>
+
+              <button type="button" ${!prod.inStock ? 'disabled' : ''} onclick="addToCart('${prod.id}')"
+                      class="w-full py-3.5 rounded-full font-display font-extrabold text-xs uppercase tracking-wider transition-all ${
+                        prod.inStock
+                          ? 'bg-emerald hover:bg-limepulse text-obsidian shadow-[0_0_20px_rgba(0,200,83,0.25)]'
+                          : 'bg-white/10 text-offwhite/40 cursor-not-allowed'
+                      }">
+                ${prod.inStock ? 'Add to Bag' : 'Sold Out'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('img').forEach(attachImageFallback);
+    }
+
+    window.setActiveCollection = function (col) {
+      activeCollection = col;
+      renderMerchSection();
+    };
+
+    window.selectProductColor = function (prodId, colorIdx) {
+      if (!selectedProductVariants[prodId]) selectedProductVariants[prodId] = { size: 'M', colorIdx: 0 };
+      selectedProductVariants[prodId].colorIdx = colorIdx;
+      renderMerchSection();
+    };
+
+    window.selectProductSize = function (prodId, size) {
+      if (!selectedProductVariants[prodId]) selectedProductVariants[prodId] = { size: 'M', colorIdx: 0 };
+      selectedProductVariants[prodId].size = size;
+      renderMerchSection();
+    };
+
+    function renderSocialsAndNewsletter() {
+      const grid = document.getElementById('social-links-grid');
+      const footerIcons = document.getElementById('footer-social-icons');
+
+      grid.innerHTML = (siteData.socials || []).map((s) => `
+        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer"
+           class="px-5 py-3 rounded-full bg-obsidian hover:bg-emerald hover:text-obsidian border border-white/15 font-mono text-xs uppercase tracking-wider text-offwhite transition-all flex items-center gap-2">
+          <span class="font-bold">${escapeHtml(s.platform)}</span>
+          <span class="opacity-65">${escapeHtml(s.handle || '')}</span>
+        </a>
+      `).join('');
+
+      footerIcons.innerHTML = (siteData.socials || []).map((s) => `
+        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1 rounded-full bg-white/5 hover:bg-emerald hover:text-obsidian border border-white/10 font-mono text-[10px] uppercase tracking-wider transition-colors">
+          ${escapeHtml(s.platform)}
+        </a>
+      `).join('');
+
+      document.getElementById('newsletter-heading-text').textContent = siteData.newsletter.heading || 'STAY IN THE LOOP.';
+      document.getElementById('newsletter-body-text').textContent = siteData.newsletter.body;
+    }
+
+    function renderFullStorefront() {
+      renderHero();
+      renderEpSection();
+      renderTracklist();
+      renderBioAndGallery();
+      renderMerchSection();
+      renderSocialsAndNewsletter();
+      renderCart();
+    }
+
+    function loadCart() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_CART) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+      } catch (_) {}
+    }
+
+    window.openCartDrawer = function () {
+      document.getElementById('cart-drawer').classList.add('open');
+      renderCart();
+    };
+
+    window.closeCartDrawer = function () {
+      document.getElementById('cart-drawer').classList.remove('open');
+    };
+
+    window.addToCart = function (prodId) {
+      const prod = siteData.products.find((p) => p.id === prodId);
+      if (!prod || !prod.inStock) return;
+      const variant = selectedProductVariants[prodId] || { size: 'M', colorIdx: 0 };
+      const colorObj = (prod.colors && prod.colors[variant.colorIdx]) || { name: 'Original' };
+      const key = `${prod.id}__${variant.size}__${colorObj.name}`;
+
+      const existing = cart.find((item) => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          productId: prod.id,
+          name: prod.name,
+          price: Number(prod.price),
+          size: variant.size,
+          color: colorObj.name,
+          image: prod.image,
+          qty: 1,
+        });
+      }
+      saveCart();
+      renderCart();
+      openCartDrawer();
+    };
+
+    window.updateCartQty = function (key, delta) {
+      const idx = cart.findIndex((i) => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      renderCart();
+    };
+
+    window.renderCart = function () {
+      const countEl = document.getElementById('nav-cart-count');
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      if (countEl) countEl.textContent = totalItems;
+
+      const listEl = document.getElementById('cart-items-list');
+      if (!listEl) return;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-obsidian/70 border border-white/10 text-center text-sm text-offwhite/60">Your bag is empty. Pick a piece from the Lucky Yay! collection to get started.</div>`;
+      } else {
+        listEl.innerHTML = cart.map((item) => `
+          <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-display font-bold text-sm text-offwhite">${escapeHtml(item.name)}</div>
+              <div class="font-mono text-[11px] text-offwhite/60">Size: ${escapeHtml(item.size)} • ${escapeHtml(item.color)}</div>
+              <div class="font-mono text-xs text-limepulse mt-1">₦${(item.price * item.qty).toLocaleString()}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateCartQty('${escapeHtml(item.key)}', -1)" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold">-</button>
+              <span class="font-mono text-xs w-4 text-center">${item.qty}</span>
+              <button onclick="updateCartQty('${escapeHtml(item.key)}', 1)" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const zoneSelect = document.getElementById('delivery-zone-select');
+      const deliveryFee = subtotal > 0 && zoneSelect ? Number(zoneSelect.value || 0) : 0;
+      const total = subtotal + deliveryFee;
+
+      document.getElementById('cart-subtotal').textContent = `₦${subtotal.toLocaleString()}`;
+      document.getElementById('cart-delivery').textContent = `₦${deliveryFee.toLocaleString()}`;
+      document.getElementById('cart-total').textContent = `₦${total.toLocaleString()}`;
+    };
+
+    window.copyBankDetails = function () {
+      navigator.clipboard?.writeText('2182369056 - UBA Bank - Aliyu Umar Abdullahi');
+      alert('UBA Account Number (2182369056) copied!');
+    };
+
+    window.submitCheckoutOrder = async function () {
+      if (cart.length === 0) {
+        alert('Please add at least one item to your bag first.');
+        return;
+      }
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const email = document.getElementById('cust-email').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const zoneSelect = document.getElementById('delivery-zone-select');
+      const deliveryFee = Number(zoneSelect.value || 0);
+      const deliveryLabel = zoneSelect.options[zoneSelect.selectedIndex]?.dataset?.label || 'Delivery';
+
+      if (!name || !phone || !address) {
+        alert('Please enter your Full Name, Phone/WhatsApp Number, and Delivery Address.');
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const total = subtotal + deliveryFee;
+      const orderId = 'LY-' + Math.floor(100000 + Math.random() * 900000);
+
+      const orderPayload = {
+        orderId,
+        customerName: name,
+        customerPhone: phone,
+        customerEmail: email,
+        deliveryZone: deliveryLabel,
+        deliveryAddress: address,
+        items: cart,
+        subtotal,
+        deliveryFee,
+        total,
+        status: 'Pending Payment Verification',
+        createdAtISO: new Date().toISOString(),
+      };
+
+      if (fbDb) {
+        try {
+          await addDoc(collection(fbDb, 'orders'), {
+            ...orderPayload,
+            createdAt: serverTimestamp(),
+          });
+        } catch (err) {
+          console.warn('Firestore order save fallback:', err.message);
+        }
+      }
+      try {
+        const localOrders = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_ORDERS) || '[]');
+        localOrders.unshift(orderPayload);
+        localStorage.setItem(STORAGE_KEY_LOCAL_ORDERS, JSON.stringify(localOrders));
+      } catch (_) {}
+
+      const itemsSummary = cart
+        .map((i) => `• ${i.name} (${i.size}, ${i.color}) x${i.qty} = ₦${(i.price * i.qty).toLocaleString()}`)
+        .join('\n');
+
+      const waMessage = encodeURIComponent(
+        `Hello Lucky Yay! Store! 💚\n\nI just placed an order on luckyyayworld.com:\n*Order ID:* ${orderId}\n*Name:* ${name}\n*Phone:* ${phone}\n*Delivery:* ${deliveryLabel} (${address})\n\n*Items:*\n${itemsSummary}\n\n*Total Paid:* ₦${total.toLocaleString()}\n\nAttaching my UBA Bank transfer receipt now!`
+      );
+
+      cart = [];
+      saveCart();
+      renderCart();
+      closeCartDrawer();
+      window.open(`https://wa.me/2348138752121?text=${waMessage}`, '_blank', 'noopener,noreferrer');
+    };
+
+    window.handleNewsletterSubmit = async function (e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email-input');
+      const feedback = document.getElementById('newsletter-feedback');
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+
+      const subRecord = {
+        email,
+        subscribedAtISO: new Date().toISOString(),
+        source: 'luckyyayworld.com',
+      };
+
+      if (fbDb) {
+        try {
+          await addDoc(collection(fbDb, 'subscribers'), {
+            ...subRecord,
+            createdAt: serverTimestamp(),
+          });
+        } catch (err) {
+          console.warn('Firestore subscriber save fallback:', err.message);
+        }
+      }
+
+      try {
+        const subs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_SUBS) || '[]');
+        if (!subs.some((s) => s.email === email)) {
+          subs.unshift(subRecord);
+          localStorage.setItem(STORAGE_KEY_LOCAL_SUBS, JSON.stringify(subs));
+        }
+      } catch (_) {}
+
+      input.value = '';
+      feedback.className = 'text-sm font-mono p-3.5 rounded-xl border bg-emerald/15 border-emerald/45 text-limepulse';
+      feedback.textContent = 'Welcome to Lucky Yay!’s world! You are subscribed for new music, drops & show alerts.';
+      feedback.classList.remove('hidden');
+    };
+
+    window.openAdminPortal = function () {
+      document.body.classList.add('cms-active');
+      document.getElementById('admin-cms-modal').classList.add('open');
+      if (verifiedAdminUser) {
+        updateAdminAuthUI(true);
+      } else {
+        updateAdminAuthUI(false);
+      }
+    };
+
+    window.closeAdminPortal = function () {
+      document.body.classList.remove('cms-active');
+      document.getElementById('admin-cms-modal').classList.remove('open');
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    };
+
+    function updateAdminAuthUI(isAuthorized, errorMsg = '') {
+      const gate = document.getElementById('admin-login-gate');
+      const workspace = document.getElementById('admin-dashboard-workspace');
+      const badge = document.getElementById('cms-auth-badge');
+      const logoutBtn = document.getElementById('cms-logout-btn');
+      const errBox = document.getElementById('admin-login-error');
+
+      if (isAuthorized && verifiedAdminUser) {
+        gate.classList.add('hidden');
+        workspace.classList.remove('hidden');
+        badge.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        document.getElementById('cms-active-email').textContent = verifiedAdminUser.email;
+        renderCmsTab(currentCmsTab);
+      } else {
+        gate.classList.remove('hidden');
+        workspace.classList.add('hidden');
+        badge.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        if (errorMsg) {
+          errBox.textContent = errorMsg;
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    window.submitAdminLogin = async function (e) {
+      e.preventDefault();
+      const errBox = document.getElementById('admin-login-error');
+      const infoBox = document.getElementById('admin-login-info');
+      errBox.classList.add('hidden');
+      infoBox.classList.add('hidden');
+
+      if (!fbAuth) {
+        if (!initFirebaseServices()) {
+          errBox.textContent = 'Firebase is not configured yet. Click "Configure Firebase Keys" below and paste your Firebase Web App config.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      const email = document.getElementById('admin-email-input').value.trim();
+      const password = document.getElementById('admin-password-input').value;
+
+      if (email.toLowerCase() !== AUTHORIZED_ADMIN_EMAIL) {
+        errBox.textContent = `Access Denied: Only ${AUTHORIZED_ADMIN_EMAIL} is authorized.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('admin-login-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Verifying Custom Claim...';
+
+      try {
+        const cred = await signInWithEmailAndPassword(fbAuth, email, password);
+        const hasAdminClaim = await verifyAdminCustomClaim(cred.user);
+        if (!hasAdminClaim) {
+          await signOut(fbAuth);
+          errBox.textContent = 'Access Denied: This account does not have a verified email and server-assigned admin: true custom claim.';
+          errBox.classList.remove('hidden');
+        } else {
+          verifiedAdminUser = cred.user;
+          document.getElementById('admin-password-input').value = '';
+          updateAdminAuthUI(true);
+        }
+      } catch (err) {
+        errBox.textContent = `Authentication failed: ${err.message}`;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Verify Claim & Enter CMS';
+      }
+    };
+
+    window.sendAdminPasswordReset = async function () {
+      const errBox = document.getElementById('admin-login-error');
+      const infoBox = document.getElementById('admin-login-info');
+      errBox.classList.add('hidden');
+      infoBox.classList.add('hidden');
+
+      if (!fbAuth && !initFirebaseServices()) {
+        errBox.textContent = 'Configure your Firebase keys first before sending a password reset email.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(fbAuth, AUTHORIZED_ADMIN_EMAIL);
+        infoBox.textContent = `Password reset email sent to ${AUTHORIZED_ADMIN_EMAIL}. Check your inbox.`;
+        infoBox.classList.remove('hidden');
+      } catch (err) {
+        errBox.textContent = `Could not send reset email: ${err.message}`;
+        errBox.classList.remove('hidden');
+      }
+    };
+
+    window.adminSignOut = async function () {
+      if (fbAuth) await signOut(fbAuth);
+      verifiedAdminUser = null;
+      updateAdminAuthUI(false);
+    };
+
+    window.toggleFirebaseConfigBox = function () {
+      document.getElementById('login-firebase-config-box').classList.toggle('hidden');
+    };
+
+    window.saveFirebaseConfigFromInput = function (textareaId) {
+      try {
+        const raw = document.getElementById(textareaId).value.trim();
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) throw new Error('Missing apiKey or projectId.');
+        localStorage.setItem(STORAGE_KEY_FB_CONFIG, JSON.stringify(parsed));
+        initFirebaseServices();
+        alert('Firebase configuration saved and initialized!');
+      } catch (err) {
+        alert('Invalid Firebase JSON config: ' + err.message);
+      }
+    };
+
+    function showCmsBanner(msg, isError = false) {
+      const b = document.getElementById('cms-status-banner');
+      b.className = `p-3.5 rounded-xl font-mono text-xs border ${
+        isError ? 'bg-crimson/20 border-crimson/50 text-offwhite' : 'bg-emerald/20 border-emerald/45 text-limepulse'
+      }`;
+      b.textContent = msg;
+      b.classList.remove('hidden');
+      setTimeout(() => b.classList.add('hidden'), 5000);
+    }
+
+    window.uploadMediaToFirebaseStorage = async function (file, folderPath) {
+      if (!(await isAuthorizedFirebaseAdmin())) {
+        showCmsBanner('Unauthorized: Verified admin: true claim required to upload files.', true);
+        return null;
+      }
+      if (!fbStorage) {
+        showCmsBanner('Firebase Storage is not initialized.', true);
+        return null;
+      }
+      try {
+        showCmsBanner(`Uploading ${file.name} to Firebase Storage...`);
+        const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const storageRef = ref(fbStorage, `${folderPath}/${safeName}`);
+        await uploadBytes(storageRef, file);
+        const url = await getDownloadURL(storageRef);
+        showCmsBanner(`Uploaded ${file.name} successfully!`);
+        return url;
+      } catch (err) {
+        showCmsBanner(`Upload failed: ${err.message}`, true);
+        return null;
+      }
+    };
+
+    window.publishToCloud = async function () {
+      if (!(await isAuthorizedFirebaseAdmin())) {
+        showCmsBanner('Unauthorized: Only verified admin: true session can publish changes.', true);
+        return;
+      }
+      saveSiteDataLocally();
+      renderFullStorefront();
+
+      if (!fbDb) {
+        showCmsBanner('Saved locally. Connect Firebase config to sync to live cloud Firestore.', true);
+        return;
+      }
+
+      const btn = document.getElementById('publish-live-btn');
+      btn.disabled = true;
+      btn.textContent = 'Publishing...';
+
+      try {
+        await setDoc(doc(fbDb, 'site_content', 'live'), {
+          ...siteData,
+          updatedAt: serverTimestamp(),
+          updatedBy: AUTHORIZED_ADMIN_EMAIL,
+        });
+        showCmsBanner('Published Live! All visitors on luckyyayworld.com now see your updates.');
+      } catch (err) {
+        showCmsBanner(`Firestore publish error: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publish Live to Firestore';
+      }
+    };
+
+    window.exportSiteJsonBackup = function () {
+      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `luckyyayworld-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    };
+
+    window.switchCmsTab = function (tab) {
+      currentCmsTab = tab;
+      document.querySelectorAll('.cms-tab-btn').forEach((btn) => {
+        const active = btn.dataset.cmsTab === tab;
+        btn.className = `cms-tab-btn px-4 py-2 rounded-full font-mono text-xs uppercase ${
+          active ? 'bg-emerald text-obsidian font-bold' : 'bg-white/5 text-offwhite'
+        }`;
+      });
+      renderCmsTab(tab);
+    };
+
+    async function renderCmsTab(tab) {
+      if (!(await isAuthorizedFirebaseAdmin())) {
+        updateAdminAuthUI(false);
+        return;
+      }
+      const panel = document.getElementById('cms-panel-container');
+
+      if (tab === 'hero') {
+        panel.innerHTML = `
+          <div class="space-y-4">
+            <h3 class="font-display font-bold text-xl uppercase text-offwhite">Hero &amp; 8-Second Intro Canvas</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Eyebrow Text</label>
+                <input type="text" value="${escapeHtml(siteData.hero.eyebrow)}" onchange="siteData.hero.eyebrow=this.value;renderHero()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Main Headline</label>
+                <input type="text" value="${escapeHtml(siteData.hero.headline)}" onchange="siteData.hero.headline=this.value;renderHero()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Subheadline</label>
+                <input type="text" value="${escapeHtml(siteData.hero.subheadline)}" onchange="siteData.hero.subheadline=this.value;renderHero()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">8s Intro Video URL (.mp4/.webm)</label>
+                <input type="text" value="${escapeHtml(siteData.hero.introVideoUrl)}" onchange="siteData.hero.introVideoUrl=this.value;renderHero()" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+                <input type="file" accept="video/*" onchange="handleCmsFileUpload(this, 'intro', (url)=>{siteData.hero.introVideoUrl=url;renderCmsTab('hero');renderHero();})" class="mt-2 text-xs font-mono text-offwhite/70" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Fallback Portrait Image URL</label>
+                <input type="text" value="${escapeHtml(siteData.hero.introImage)}" onchange="siteData.hero.introImage=this.value;renderHero()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+                <input type="file" accept="image/*" onchange="handleCmsFileUpload(this, 'artist', (url)=>{siteData.hero.introImage=url;renderCmsTab('hero');renderHero();})" class="mt-2 text-xs font-mono text-offwhite/70" />
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'ep') {
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <h3 class="font-display font-bold text-xl uppercase text-offwhite">EP Spotlight &amp; Tracklist Canvases</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6 border-b border-white/10">
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">EP Title</label>
+                <input type="text" value="${escapeHtml(siteData.ep.title)}" onchange="siteData.ep.title=this.value;renderEpSection()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Main Stream Link</label>
+                <input type="text" value="${escapeHtml(siteData.ep.mainStreamUrl)}" onchange="siteData.ep.mainStreamUrl=this.value;renderEpSection()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Spotify URL</label>
+                <input type="text" value="${escapeHtml(siteData.ep.spotifyUrl)}" onchange="siteData.ep.spotifyUrl=this.value;renderEpSection()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Apple Music URL</label>
+                <input type="text" value="${escapeHtml(siteData.ep.appleMusicUrl)}" onchange="siteData.ep.appleMusicUrl=this.value;renderEpSection()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">EP Cover Artwork</label>
+                <div class="flex flex-wrap items-center gap-3">
+                  <input type="text" value="${escapeHtml(siteData.ep.coverImage)}" onchange="siteData.ep.coverImage=this.value;renderEpSection();renderTracklist()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+                  <input type="file" accept="image/*" onchange="handleCmsFileUpload(this, 'ep', (url)=>{siteData.ep.coverImage=url;renderCmsTab('ep');renderEpSection();renderTracklist();})" class="text-xs font-mono" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <h4 class="font-mono text-xs uppercase tracking-widest text-limepulse">Tracks (${siteData.tracks.length})</h4>
+              <button onclick="siteData.tracks.push({number:'0'+(siteData.tracks.length+1)+'/0'+(siteData.tracks.length+1),title:'New Track',duration:'02:45',canvasUrl:'',coverImage:siteData.ep.coverImage,spotifyUrl:siteData.ep.spotifyUrl,appleMusicUrl:siteData.ep.appleMusicUrl});renderCmsTab('ep');renderTracklist()" class="px-3.5 py-1.5 rounded-full bg-emerald text-obsidian font-mono font-bold text-xs uppercase">+ Add Track</button>
+            </div>
+
+            <div class="space-y-3">
+              ${siteData.tracks.map((t, i) => `
+                <div class="p-4 rounded-2xl bg-obsidian border border-white/10 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                  <input type="text" value="${escapeHtml(t.number)}" onchange="siteData.tracks[${i}].number=this.value;renderTracklist()" class="md:col-span-2 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs font-mono" />
+                  <input type="text" value="${escapeHtml(t.title)}" onchange="siteData.tracks[${i}].title=this.value;renderTracklist()" class="md:col-span-3 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                  <div class="md:col-span-5 flex items-center gap-2">
+                    <input type="text" value="${escapeHtml(t.canvasUrl || '')}" placeholder="8s Canvas Video URL" onchange="siteData.tracks[${i}].canvasUrl=this.value;renderTracklist()" class="flex-1 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                    <label class="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-[10px] uppercase cursor-pointer shrink-0">
+                      Upload 8s
+                      <input type="file" accept="video/*" class="hidden" onchange="handleCmsFileUpload(this, 'tracks', (url)=>{siteData.tracks[${i}].canvasUrl=url;renderCmsTab('ep');renderTracklist();})" />
+                    </label>
+                  </div>
+                  <div class="md:col-span-2 flex justify-end gap-1">
+                    ${i > 0 ? `<button onclick="const tmp=siteData.tracks[${i - 1}];siteData.tracks[${i - 1}]=siteData.tracks[${i}];siteData.tracks[${i}]=tmp;renderCmsTab('ep');renderTracklist()" class="px-2 py-1 rounded bg-white/10 text-xs">↑</button>` : ''}
+                    <button onclick="siteData.tracks.splice(${i},1);renderCmsTab('ep');renderTracklist()" class="px-2.5 py-1 rounded bg-crimson/25 text-xs">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'merch') {
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-display font-bold text-xl uppercase text-offwhite">Merchandise &amp; Collections</h3>
+              <button onclick="siteData.products.unshift({id:'prod-'+Date.now(),name:'New Lucky Yay! Piece',collection:siteData.collections[1]||'All',price:25000,description:'Limited edition piece.',image:'pink hoodie.jpeg',sizes:['S','M','L','XL'],colors:[{name:'Original',hex:''},{name:'Emerald',hex:'#00C853'}],inStock:true});renderCmsTab('merch');renderMerchSection()" class="px-4 py-2 rounded-full bg-emerald text-obsidian font-mono font-bold text-xs uppercase">+ Add Product</button>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Collections (comma-separated)</label>
+              <input type="text" value="${escapeHtml(siteData.collections.join(', '))}" onchange="siteData.collections=this.value.split(',').map(s=>s.trim()).filter(Boolean);renderMerchSection()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+            </div>
+
+            <div class="space-y-4">
+              ${siteData.products.map((p, idx) => `
+                <div class="p-4 rounded-2xl bg-obsidian border border-white/10 space-y-3">
+                  <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <input type="text" value="${escapeHtml(p.name)}" onchange="siteData.products[${idx}].name=this.value;renderMerchSection()" class="px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs font-bold" />
+                    <input type="text" value="${escapeHtml(p.collection)}" onchange="siteData.products[${idx}].collection=this.value;renderMerchSection()" class="px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                    <input type="number" value="${Number(p.price)}" onchange="siteData.products[${idx}].price=Number(this.value);renderMerchSection()" class="px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs font-mono" />
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="flex items-center gap-1.5 text-xs font-mono">
+                        <input type="checkbox" ${p.inStock ? 'checked' : ''} onchange="siteData.products[${idx}].inStock=this.checked;renderMerchSection()" />
+                        In Stock
+                      </label>
+                      <button onclick="siteData.products.splice(${idx},1);renderCmsTab('merch');renderMerchSection()" class="px-3 py-1 rounded bg-crimson/25 text-xs font-mono">Delete</button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <input type="text" value="${escapeHtml(p.description || '')}" onchange="siteData.products[${idx}].description=this.value;renderMerchSection()" placeholder="Description" class="px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                    <div class="flex items-center gap-2">
+                      <input type="text" value="${escapeHtml(p.image)}" onchange="siteData.products[${idx}].image=this.value;renderMerchSection()" class="flex-1 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                      <label class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-[10px] uppercase cursor-pointer shrink-0">
+                        Upload Photo
+                        <input type="file" accept="image/*" class="hidden" onchange="handleCmsFileUpload(this, 'merch', (url)=>{siteData.products[${idx}].image=url;renderCmsTab('merch');renderMerchSection();})" />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'bio') {
+        panel.innerHTML = `
+          <div class="space-y-5">
+            <h3 class="font-display font-bold text-xl uppercase text-offwhite">Artist Biography &amp; Gallery</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Origin Badge</label>
+                <input type="text" value="${escapeHtml(siteData.bio.origin)}" onchange="siteData.bio.origin=this.value;renderBioAndGallery()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Bio Headline</label>
+                <input type="text" value="${escapeHtml(siteData.bio.headline)}" onchange="siteData.bio.headline=this.value;renderBioAndGallery()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1">Biography Paragraphs (blank line separates paragraphs)</label>
+                <textarea rows="5" onchange="siteData.bio.paragraphs=this.value.split('\\n\\n').map(s=>s.trim()).filter(Boolean);renderBioAndGallery()" class="w-full p-3.5 rounded-xl bg-obsidian border border-white/15 text-sm">${escapeHtml(siteData.bio.paragraphs.join('\n\n'))}</textarea>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase text-limepulse">Editorial Gallery Photos</span>
+                <button onclick="siteData.gallery.push({image:'Yay pin_2.jpeg',caption:'NEW CAMPAIGN SHOT'});renderCmsTab('bio');renderBioAndGallery()" class="px-3.5 py-1.5 rounded-full bg-emerald text-obsidian font-mono font-bold text-xs uppercase">+ Add Photo</button>
+              </div>
+              ${siteData.gallery.map((g, idx) => `
+                <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex flex-wrap items-center gap-2">
+                  <input type="text" value="${escapeHtml(g.caption)}" onchange="siteData.gallery[${idx}].caption=this.value;renderBioAndGallery()" class="flex-1 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                  <input type="text" value="${escapeHtml(g.image)}" onchange="siteData.gallery[${idx}].image=this.value;renderBioAndGallery()" class="flex-1 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                  <label class="px-3 py-2 rounded-lg bg-white/10 font-mono text-[10px] uppercase cursor-pointer">
+                    Upload
+                    <input type="file" accept="image/*" class="hidden" onchange="handleCmsFileUpload(this, 'gallery', (url)=>{siteData.gallery[${idx}].image=url;renderCmsTab('bio');renderBioAndGallery();})" />
+                  </label>
+                  <button onclick="siteData.gallery.splice(${idx},1);renderCmsTab('bio');renderBioAndGallery()" class="px-2.5 py-2 rounded-lg bg-crimson/25 text-xs">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'socials') {
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-xl uppercase text-offwhite">Social Handles &amp; Newsletter Copy</h3>
+              <button onclick="siteData.socials.push({platform:'Platform',handle:'@imluckyyay',url:'https://'});renderCmsTab('socials');renderSocialsAndNewsletter()" class="px-3.5 py-1.5 rounded-full bg-emerald text-obsidian font-mono font-bold text-xs uppercase">+ Add Social</button>
+            </div>
+            <div class="space-y-2.5">
+              ${siteData.socials.map((s, idx) => `
+                <div class="p-3 rounded-xl bg-obsidian border border-white/10 grid grid-cols-1 md:grid-cols-10 gap-2 items-center">
+                  <input type="text" value="${escapeHtml(s.platform)}" onchange="siteData.socials[${idx}].platform=this.value;renderSocialsAndNewsletter()" class="md:col-span-3 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                  <input type="text" value="${escapeHtml(s.handle)}" onchange="siteData.socials[${idx}].handle=this.value;renderSocialsAndNewsletter()" class="md:col-span-3 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                  <input type="text" value="${escapeHtml(s.url)}" onchange="siteData.socials[${idx}].url=this.value;renderSocialsAndNewsletter()" class="md:col-span-3 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs" />
+                  <button onclick="siteData.socials.splice(${idx},1);renderCmsTab('socials');renderSocialsAndNewsletter()" class="md:col-span-1 px-2.5 py-2 rounded-lg bg-crimson/25 text-xs">✕</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="pt-4 border-t border-white/10 space-y-3">
+              <label class="block font-mono text-[11px] uppercase text-offwhite/65">Newsletter Heading</label>
+              <input type="text" value="${escapeHtml(siteData.newsletter.heading)}" onchange="siteData.newsletter.heading=this.value;renderSocialsAndNewsletter()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+              <label class="block font-mono text-[11px] uppercase text-offwhite/65">Newsletter Text</label>
+              <textarea rows="3" onchange="siteData.newsletter.body=this.value;renderSocialsAndNewsletter()" class="w-full p-3.5 rounded-xl bg-obsidian border border-white/15 text-sm">${escapeHtml(siteData.newsletter.body)}</textarea>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'orders') {
+        let orders = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_ORDERS) || '[]');
+        let subs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_SUBS) || '[]');
+
+        if (fbDb) {
+          try {
+            const ordSnap = await getDocs(query(collection(fbDb, 'orders'), orderBy('createdAt', 'desc')));
+            orders = ordSnap.docs.map((d) => ({ _docId: d.id, ...d.data() }));
+          } catch (_) {}
+          try {
+            const subSnap = await getDocs(query(collection(fbDb, 'subscribers'), orderBy('createdAt', 'desc')));
+            subs = subSnap.docs.map((d) => ({ _docId: d.id, ...d.data() }));
+          } catch (_) {}
+        }
+
+        panel.innerHTML = `
+          <div class="space-y-8">
+            <div class="space-y-3">
+              <h3 class="font-display font-bold text-xl uppercase text-offwhite">Customer Orders (${orders.length})</h3>
+              ${orders.length === 0 ? '<p class="text-xs font-mono text-offwhite/60">No orders recorded yet.</p>' : orders.map((o) => `
+                <div class="p-4 rounded-2xl bg-obsidian border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="font-mono text-xs text-limepulse font-bold">${escapeHtml(o.orderId || o._docId)} • ₦${Number(o.total || 0).toLocaleString()}</div>
+                    <div class="text-sm font-bold text-offwhite">${escapeHtml(o.customerName)} (${escapeHtml(o.customerPhone)})</div>
+                    <div class="text-xs text-offwhite/65">${escapeHtml(o.deliveryZone)} — ${escapeHtml(o.deliveryAddress)}</div>
+                  </div>
+                  <select onchange="updateOrderStatus('${escapeHtml(o._docId || '')}', this.value)" class="px-3 py-2 rounded-xl bg-charcoal border border-white/15 font-mono text-xs text-offwhite">
+                    ${['Pending Payment Verification', 'Paid - Processing', 'Shipped / Dispatched', 'Delivered'].map((st) => `
+                      <option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>
+                    `).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="pt-6 border-t border-white/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-xl uppercase text-offwhite">Newsletter Subscribers (${subs.length})</h3>
+                <button onclick="exportSubscribersCsv()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 font-mono text-xs uppercase">Export CSV</button>
+              </div>
+              <div class="space-y-2">
+                ${subs.length === 0 ? '<p class="text-xs font-mono text-offwhite/60">No subscribers yet.</p>' : subs.map((s) => `
+                  <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between text-xs font-mono">
+                    <span>${escapeHtml(s.email)}</span>
+                    <span class="text-offwhite/50">${escapeHtml((s.subscribedAtISO || '').slice(0, 10))}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'backup') {
+        const cfgStr = JSON.stringify(getActiveFirebaseConfig(), null, 2);
+        panel.innerHTML = `
+          <div class="space-y-5">
+            <h3 class="font-display font-bold text-xl uppercase text-offwhite">Firebase Configuration &amp; JSON Backup</h3>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-offwhite/65 mb-1.5">Active Firebase Web App Config</label>
+              <textarea id="cms-firebase-json" rows="7" class="w-full p-3.5 rounded-xl bg-obsidian border border-white/15 font-mono text-xs text-offwhite">${escapeHtml(cfgStr)}</textarea>
+              <button onclick="saveFirebaseConfigFromInput('cms-firebase-json')" class="mt-2.5 px-5 py-2.5 rounded-full bg-emerald text-obsidian font-mono font-bold text-xs uppercase">Save &amp; Reconnect Firebase</button>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
+              <button onclick="exportSiteJsonBackup()" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 font-mono text-xs uppercase">Download JSON Snapshot</button>
+              <label class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 font-mono text-xs uppercase cursor-pointer">
+                Restore from JSON Backup
+                <input type="file" accept="application/json" class="hidden" onchange="restoreSiteJsonBackup(this)" />
+              </label>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.handleCmsFileUpload = async function (inputEl, folder, onSuccess) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const url = await uploadMediaToFirebaseStorage(file, folder);
+      if (url && typeof onSuccess === 'function') onSuccess(url);
+    };
+
+    window.updateOrderStatus = async function (docId, newStatus) {
+      if (!(await isAuthorizedFirebaseAdmin())) return;
+      if (fbDb && docId) {
+        try {
+          await updateDoc(doc(fbDb, 'orders', docId), { status: newStatus });
+          showCmsBanner(`Order updated to "${newStatus}".`);
+        } catch (err) {
+          showCmsBanner(`Order update error: ${err.message}`, true);
+        }
+      }
+    };
+
+    window.exportSubscribersCsv = async function () {
+      if (!(await isAuthorizedFirebaseAdmin())) return;
+      let subs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_SUBS) || '[]');
+      if (fbDb) {
+        try {
+          const snap = await getDocs(collection(fbDb, 'subscribers'));
+          subs = snap.docs.map((d) => d.data());
+        } catch (_) {}
+      }
+      const csv = 'email,subscribedAt\n' + subs.map((s) => `${s.email},${s.subscribedAtISO || ''}`).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `luckyyay-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    };
+
+    window.restoreSiteJsonBackup = function (inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          siteData = { ...DEFAULT_SITE_DATA, ...parsed };
+          saveSiteDataLocally();
+          renderFullStorefront();
+          showCmsBanner('Backup restored! Click "Publish Live to Firestore" to push it live.');
+        } catch (err) {
+          showCmsBanner('Invalid backup JSON file: ' + err.message, true);
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    initFirebaseServices();
+    renderFullStorefront();
+    loadLiveContentFromFirestore();
+
+    if (window.location.hash === '#admin') {
+      openAdminPortal();
+    }
+  </script>
+</body>
+</html>

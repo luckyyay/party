@@ -1,0 +1,9 @@
+{
+  "name": "lucky-yay-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "funnel:dev": "vercel dev"
+  }
+}
